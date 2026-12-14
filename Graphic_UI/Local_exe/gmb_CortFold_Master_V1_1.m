@@ -94,6 +94,7 @@ scale_FullSet = [];
 for i=1:length(targetScale)
     scale_FullSet = [scale_FullSet,targetScale(i).*(2.^(0:nIter(i)))];
 end
+[~, ~, scale_MoNoCle] = gmb_MoNoCle_scales();
 
 % Request the name of the output to the user if not provided
 if nargin<2 && EX_md>0
@@ -256,21 +257,24 @@ for i=idx
                             scale_N = 0; % For LOBES multiscale not implemented
                             
                         case 2 % For Hemispheres
-                            scl_cnt = dec2bin(Conf.Mode(3),3);
+                            scl_cnt = dec2bin(Conf.Mode(3),4);   % [MoNoCle High Low None]
                             scale_N = [];
                             
-                            if scl_cnt(3)=='1'
+                            if scl_cnt(4)=='1'
                                 scale_N = [scale_N,0];
                             end
                             
-                            if scl_cnt(2)=='1'
+                            if scl_cnt(3)=='1'
                                 scale_N = [scale_N,scale_FullSet(1:22)];
                             end
-
-                            if scl_cnt(1)=='1'
+                            
+                            if scl_cnt(2)=='1'
                                 scale_N = [scale_N,scale_FullSet(23:end)];
                             end
                             
+                            if scl_cnt(1)=='1'
+                                scale_N = [scale_N, scale_MoNoCle];   % can be combined with No Scaling (0)
+                            end
                     end
                     if ~isempty(SbOr_tbl)
                         switch p

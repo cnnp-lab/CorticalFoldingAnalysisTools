@@ -10,8 +10,8 @@ tbl =[];
 corrupt = [];
 
 % Check if no-Scaling is requested
-SCL_MD = dec2bin(SCL,3);
-if SCL_MD(3) == '1'
+SCL_MD = dec2bin(SCL,4);
+if SCL_MD(4) == '1'
     switch CF_MD
         case 1 % Lobewise analysis
             [a, b] = extract_FreeSurferLobes_features_Vgmb(DT_path,...
@@ -31,20 +31,24 @@ if SCL_MD(3) == '1'
     end
 end
 
-% Cjhcc is scaling is requested
-switch SCL_MD([1,2])
-    case '10'%High Scales
-        targetScale=0.3250:0.025:.375;
-        nIter=[4 4 4];
-    case '01'%Low Scales
-        targetScale=0.225:0.025:0.3000;
-        nIter=[5 5 4 4 ];
-    case '11'%All Sacles
-        targetScale= 0.225:0.025:.375;
-        nIter=[5 5 4 4 4 4 4];
-    case '00'% No Scaling
-        targetScale = [];
-        nIter = [];
+% Cjhcc if scaling is requested
+if SCL_MD(1) == '1'          % Brain MoNoCle (exclusive of the other options)
+    [targetScale, nIter] = gmb_MoNoCle_scales();
+else
+    switch SCL_MD([2,3])
+        case '10'%High Scales
+            targetScale=0.3250:0.025:.375;
+            nIter=[4 4 4];
+        case '01'%Low Scales
+            targetScale=0.225:0.025:0.3000;
+            nIter=[5 5 4 4 ];
+        case '11'%All Sacles
+            targetScale= 0.225:0.025:.375;
+            nIter=[5 5 4 4 4 4 4];
+        case '00'% No Scaling
+            targetScale = [];
+            nIter = [];
+    end
 end
 
 if ~isempty(nIter)
