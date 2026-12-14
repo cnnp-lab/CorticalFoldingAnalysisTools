@@ -53,6 +53,10 @@ output.WhiteFullVol      = nan;
 output.GreymatterFullVol = nan;
 output.SmoothPialFullVol = nan;
 
+% Grey matter volume (mm^3): voxels inside the pial but outside the white
+% surface (M, with corpus callosum voxels removed if cce==1)
+output.GreymatterFullVol = sum(M(:))*scale^3;
+
 if ~isempty(v_pial)
 
     %shift back to original coordinates
